@@ -274,40 +274,43 @@
     </section>
 
     <!-- ============ BENEFITS ============
-         Each benefit is one <li>. Icons are simple line drawings in the gold colour. -->
+         A wheel on wide screens, a simple list on phones. Each benefit is one <li>.
+         The centre picture is images/benefits-emblem.svg. -->
     <section class="section" id="benefits">
       <h2 class="heading heading-center">Benefits</h2>
-      <p class="section-intro">Regular practice builds the body and the mind.</p>
-      <ul class="benefits">
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="9.5" width="2" height="5" rx="1"/><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><rect x="19.5" y="9.5" width="2" height="5" rx="1"/><path d="M8 12h8"/></svg></span>
-          <span class="benefit-name">Builds strength</span>
-        </li>
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="14.6" cy="4.2" r="1.8"/><path d="M13.8 6.8l-2.6 5.4M11.2 12.2l4.6 2.6 .8 5.2M11.2 12.2l-7.4 7.3M13 8.6l6.2-1.6M13 8.6l-5.6 2.2"/></svg></span>
-          <span class="benefit-name">Improves flexibility</span>
-        </li>
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12h4l2-5 4.5 10 2.5-5h6"/></svg></span>
-          <span class="benefit-name">Enhances stamina</span>
-        </li>
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" class="fill"/></svg></span>
-          <span class="benefit-name">Increases focus</span>
-        </li>
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"/><path d="M5 19l8.5-8.5"/></svg></span>
-          <span class="benefit-name">Reduces stress</span>
-        </li>
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 5.5h5z M19 7l-2.5 5.5h5z"/><path d="M2.5 12.5a2.5 2.5 0 0 0 5 0M16.5 12.5a2.5 2.5 0 0 0 5 0"/></svg></span>
-          <span class="benefit-name">Develops discipline</span>
-        </li>
-        <li class="benefit">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5c1.8 2 2.6 4.2 2.6 6.4S13.8 15.6 12 17.4c-1.8-1.8-2.6-3.8-2.6-6S10.2 7 12 5z"/><path d="M3.8 10.5c2.8 0 5.3 1.4 6.7 4 .5.9.9 1.9 1.5 2.9-3.7 0-6.7-1.4-7.7-4.2-.3-.8-.5-1.7-.5-2.7zM20.2 10.5c-2.8 0-5.3 1.4-6.7 4-.5.9-.9 1.9-1.5 2.9 3.7 0 6.7-1.4 7.7-4.2.3-.8.5-1.7.5-2.7z"/><path d="M4 20h16"/></svg></span>
-          <span class="benefit-name">Supports overall well&#8209;being</span>
-        </li>
-      </ul>
+      <div class="wheel">
+        <img class="wheel-emblem" src="images/benefits-emblem.svg" alt="" width="200" height="200" loading="lazy">
+        <ul class="wheel-items">
+          <li class="wheel-item side-left wb-strength">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><g transform="rotate(-45 16 16)"><path d="M10 16h12"/><rect class="f" x="7.4" y="8.6" width="4" height="14.8" rx="1.8"/><rect class="f" x="20.6" y="8.6" width="4" height="14.8" rx="1.8"/><rect class="f" x="3.4" y="11.8" width="3" height="8.4" rx="1.4"/><rect class="f" x="25.6" y="11.8" width="3" height="8.4" rx="1.4"/></g></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Builds</span> <span class="wheel-noun">Strength</span></span>
+          </li>
+          <li class="wheel-item side-left wb-flexibility">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="f" cx="12.4" cy="5.6" r="2.7"/><path d="M12.8 10.2l.9 8.6M13.7 18.8l-1 8.8M13.7 18.8L24.8 8.2M12.9 11.6l6.3-2.4M12.9 11.6l-6.1 4.2"/></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Improves</span> <span class="wheel-noun">Flexibility</span></span>
+          </li>
+          <li class="wheel-item side-left wb-stamina">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="f" cx="20.8" cy="5.8" r="2.7"/><path d="M18.6 10.4l-4 8M18.2 11.2l4.4 3.4 3.4-2M18.2 11.2l-4.6 1-2.4 3.8M14.6 18.4l5.4 2.2-1.4 6.4M14.6 18.4l-3.2 4.6-5.8.6"/></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Enhances</span> <span class="wheel-noun">Stamina</span></span>
+          </li>
+          <li class="wheel-item side-bottom wb-focus">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="bg"><path d="M16 24C11.8 22.5 9 19 8.2 14.6 12 15.4 15 18.6 16 24z" transform="rotate(-34 16 24)"/><path d="M16 24C20.2 22.5 23 19 23.8 14.6 20 15.4 17 18.6 16 24z" transform="rotate(34 16 24)"/><path d="M16 24C11 20.5 10.6 13.6 12.6 9.6 15.6 12.6 17 18 16 24z" transform="rotate(-6 16 24)"/><path d="M16 24C21 20.5 21.4 13.6 19.4 9.6 16.4 12.6 15 18 16 24z" transform="rotate(6 16 24)"/><path d="M16 24C12.4 19 12.4 11.6 16 6.4 19.6 11.6 19.6 19 16 24z"/></g><path d="M8 27.6h16"/></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Increases</span> <span class="wheel-noun">Focus</span></span>
+          </li>
+          <li class="wheel-item side-right wb-stress">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7.5 24.5C7.5 13.5 14 7 25.5 7c0 11.5-6.5 17.5-18 17.5z"/><path d="M4.8 27.2L17.5 14.5"/></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Reduces</span> <span class="wheel-noun">Stress</span></span>
+          </li>
+          <li class="wheel-item side-right wb-discipline">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="f" cx="16" cy="5.4" r="1.8"/><path d="M16 7.6V26M10.5 26h11M6.5 10h19"/><path d="M8 10l-3.8 8.4h7.6zM24 10l-3.8 8.4h7.6z"/><path d="M4.2 18.4a3.8 3.8 0 0 0 7.6 0M20.2 18.4a3.8 3.8 0 0 0 7.6 0"/></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Develops</span> <span class="wheel-noun">Discipline</span></span>
+          </li>
+          <li class="wheel-item side-right wb-wellbeing">
+            <span class="wheel-badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27S4.5 20.5 4.5 12.2c0-3.7 2.9-6.4 6.3-6.4 2.2 0 4.1 1.1 5.2 2.9 1.1-1.8 3-2.9 5.2-2.9 3.4 0 6.3 2.7 6.3 6.4C27.5 20.5 16 27 16 27z"/><path d="M9 15.6h3.2l1.8-3.8 3.4 7.4 1.8-3.6H23"/></svg></span>
+            <span class="wheel-label"><span class="wheel-verb">Supports</span> <span class="wheel-noun">Overall well&#8209;being</span></span>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- ============ GALLERY ============
