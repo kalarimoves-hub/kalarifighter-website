@@ -273,60 +273,41 @@
       <p class="price-note">Each class is 90 minutes long.</p>
     </section>
 
-    <!-- ============ BENEFITS ============ -->
+    <!-- ============ BENEFITS ============
+         Each benefit is one <li>. Icons are simple line drawings in the gold colour. -->
     <section class="section" id="benefits">
       <h2 class="heading heading-center">Benefits</h2>
-      <div class="wheel">
-        <div class="wheel-center" aria-hidden="true">
-          <svg viewBox="0 0 200 200" width="200" height="200">
-            <g fill="none" stroke="#3fb6c9" stroke-width="3">
-              <circle cx="100" cy="100" r="84"/>
-              <circle cx="100" cy="100" r="62"/>
-              <circle cx="100" cy="100" r="16" fill="#3fb6c9"/>
-              <g stroke-width="2.5">
-                <path d="M100 38V162M38 100H162M56 56L144 144M144 56L56 144"/>
-                <path d="M76 42L124 158M42 76L158 124M42 124L158 76M76 158L124 42"/>
-              </g>
-              <g fill="#3fb6c9" stroke="none">
-                <circle cx="100" cy="10" r="6"/><circle cx="100" cy="190" r="6"/>
-                <circle cx="10" cy="100" r="6"/><circle cx="190" cy="100" r="6"/>
-                <circle cx="36" cy="36" r="6"/><circle cx="164" cy="164" r="6"/>
-                <circle cx="164" cy="36" r="6"/><circle cx="36" cy="164" r="6"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <ul class="benefit-list">
-          <li class="b1">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-red"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-            Builds Strength
-          </li>
-          <li class="b2">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pink"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-            Supports Overall Well&#8209;being
-          </li>
-          <li class="b3">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-green"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-            Reduces Stress
-          </li>
-          <li class="b4">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-gold"><path d="M12 3v18M7 21h10M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
-            Develops Discipline
-          </li>
-          <li class="b5">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-purple"><path d="M12 20c-3-2-5-5-5-9 2 0 4 1 5 3 1-2 3-3 5-3 0 4-2 7-5 9zM12 14c0-3 0-6 0-9M4 13c1 4 4 6 8 7M20 13c-1 4-4 6-8 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
-            Increases Focus
-          </li>
-          <li class="b6">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-white"><path d="M2 12h4l2-5 4 10 3-7 2 2h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Enhances Stamina
-          </li>
-          <li class="b7">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-blue"><circle cx="15" cy="4.5" r="2" fill="currentColor"/><path d="M3 20l5-5 3 1 3-6 5 3M14 10l-2 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Improves Flexibility
-          </li>
-        </ul>
-      </div>
+      <p class="section-intro">Regular practice builds the body and the mind.</p>
+      <ul class="benefits">
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="9.5" width="2" height="5" rx="1"/><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><rect x="19.5" y="9.5" width="2" height="5" rx="1"/><path d="M8 12h8"/></svg></span>
+          <span class="benefit-name">Builds strength</span>
+        </li>
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="14.6" cy="4.2" r="1.8"/><path d="M13.8 6.8l-2.6 5.4M11.2 12.2l4.6 2.6 .8 5.2M11.2 12.2l-7.4 7.3M13 8.6l6.2-1.6M13 8.6l-5.6 2.2"/></svg></span>
+          <span class="benefit-name">Improves flexibility</span>
+        </li>
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12h4l2-5 4.5 10 2.5-5h6"/></svg></span>
+          <span class="benefit-name">Enhances stamina</span>
+        </li>
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" class="fill"/></svg></span>
+          <span class="benefit-name">Increases focus</span>
+        </li>
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"/><path d="M5 19l8.5-8.5"/></svg></span>
+          <span class="benefit-name">Reduces stress</span>
+        </li>
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 5.5h5z M19 7l-2.5 5.5h5z"/><path d="M2.5 12.5a2.5 2.5 0 0 0 5 0M16.5 12.5a2.5 2.5 0 0 0 5 0"/></svg></span>
+          <span class="benefit-name">Develops discipline</span>
+        </li>
+        <li class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5c1.8 2 2.6 4.2 2.6 6.4S13.8 15.6 12 17.4c-1.8-1.8-2.6-3.8-2.6-6S10.2 7 12 5z"/><path d="M3.8 10.5c2.8 0 5.3 1.4 6.7 4 .5.9.9 1.9 1.5 2.9-3.7 0-6.7-1.4-7.7-4.2-.3-.8-.5-1.7-.5-2.7zM20.2 10.5c-2.8 0-5.3 1.4-6.7 4-.5.9-.9 1.9-1.5 2.9 3.7 0 6.7-1.4 7.7-4.2.3-.8.5-1.7.5-2.7z"/><path d="M4 20h16"/></svg></span>
+          <span class="benefit-name">Supports overall well&#8209;being</span>
+        </li>
+      </ul>
     </section>
 
     <!-- ============ GALLERY ============
