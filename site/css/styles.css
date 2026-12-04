@@ -320,60 +320,121 @@ p { margin: 0 0 1em; }
 .price-table tr.intro th { color: var(--gold); }
 .price-note { text-align: center; margin: 22px 0 0; color: var(--muted); }
 
-/* ---------- Benefits ---------- */
-.benefits {
-  list-style: none;
-  margin: 30px auto 0;
-  padding: 0;
-  max-width: 980px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
+/* ---------- Benefits wheel ----------
+   Seven benefits sit evenly on a gold ring around the centre emblem.
+   --cx / --cy place each one on the ring (cosine and sine of its angle). */
+.wheel {
+  --R: 172px;        /* ring radius */
+  --badge: 68px;     /* icon circle */
+  --label: 176px;    /* room for the words */
+  --gap: 16px;
+  position: relative;
+  width: calc(2 * (var(--R) + var(--badge) / 2 + var(--gap) + var(--label)));
+  max-width: 100%;
+  height: calc(2 * var(--R) + var(--badge) + 62px);
+  margin: 34px auto 0;
 }
-.benefit {
-  flex: 0 0 calc((100% - 3 * 18px) / 4);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 26px 16px 22px;
-  text-align: center;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--gold-soft);
-  border-radius: var(--radius);
+.wheel::before,
+.wheel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--badge) / 2 + var(--R));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
 }
-.benefit-icon {
+.wheel::before {
+  width: calc(2 * var(--R));
+  height: calc(2 * var(--R));
+  border: 1.5px solid rgba(201, 162, 74, 0.8);
+}
+.wheel::after {
+  width: calc(2 * var(--R) - 44px);
+  height: calc(2 * var(--R) - 44px);
+  border: 1px dashed rgba(201, 162, 74, 0.35);
+}
+.wheel-emblem {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--badge) / 2 + var(--R));
+  width: calc(var(--R) * 1.16);
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 20px rgba(69, 193, 214, 0.35));
+}
+.wheel-items { list-style: none; margin: 0; padding: 0; }
+.wheel-item {
+  position: absolute;
+  left: calc(50% + var(--R) * var(--cx));
+  top: calc(var(--badge) / 2 + var(--R) + var(--R) * var(--cy));
+  width: 0;
+  height: 0;
+}
+.wheel-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: var(--badge);
+  height: var(--badge);
+  transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
   border-radius: 50%;
-  border: 1.5px solid var(--gold-soft);
-  background: rgba(201, 162, 74, 0.08);
-  color: var(--gold);
+  border: 1.5px solid currentColor;
+  background: #0a0a0c;
+  box-shadow: 0 0 0 7px var(--bg);
+  color: var(--c);
 }
-.benefit-icon svg {
-  width: 34px;
-  height: 34px;
+.wheel-badge svg {
+  width: 52%;
+  height: 52%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.benefit-icon .fill { fill: currentColor; stroke: none; }
-.benefit-name {
-  min-height: 2.6em;
-  display: flex;
-  align-items: center;
-  font-family: var(--font-body);
+.wheel-badge .f { fill: currentColor; stroke: none; }
+.wheel-badge .bg { fill: #0a0a0c; }
+.wheel-label {
+  position: absolute;
+  top: 0;
+  width: var(--label);
+  transform: translateY(-50%);
+  line-height: 1.2;
+}
+.side-left .wheel-label { right: calc(var(--badge) / 2 + var(--gap)); text-align: right; }
+.side-right .wheel-label { left: calc(var(--badge) / 2 + var(--gap)); text-align: left; }
+.side-bottom .wheel-label {
+  left: 0;
+  top: calc(var(--badge) / 2 + 12px);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.wheel-verb {
+  display: block;
+  font-size: 12px;
   font-weight: 700;
-  font-size: 17px;
-  line-height: 1.3;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.wheel-noun {
+  display: block;
+  margin-top: 3px;
+  font-weight: 700;
+  font-size: 21px;
   color: var(--text);
 }
+/* Positions, clockwise from the top left */
+.wb-strength    { --c: #e3262b; --cx: -0.4339; --cy: -0.9010; }
+.wb-wellbeing   { --c: #e0559a; --cx: 0.4339;  --cy: -0.9010; }
+.wb-stress      { --c: #3fbf5a; --cx: 0.9749;  --cy: -0.2225; }
+.wb-discipline  { --c: #c9a24a; --cx: 0.7818;  --cy: 0.6235; }
+.wb-focus       { --c: #b45ce0; --cx: 0;       --cy: 1; }
+.wb-stamina     { --c: #ffffff; --cx: -0.7818; --cy: 0.6235; }
+.wb-flexibility { --c: #2b8cff; --cx: -0.9749; --cy: -0.2225; }
 
 /* ---------- Gallery ---------- */
 .gallery {
@@ -493,9 +554,9 @@ p { margin: 0 0 1em; }
   .class-card:nth-child(3) { border-right: 0; }
   .class-card:nth-child(-n+3) { border-bottom: 1px solid var(--gold-soft); }
   .gallery { grid-template-columns: repeat(3, 1fr); }
-  .benefits { gap: 14px; }
-  .benefit { flex-basis: calc((100% - 3 * 14px) / 4); padding: 22px 10px 18px; }
-  .benefit-name { font-size: 16px; }
+  .wheel { --R: 140px; --badge: 58px; --label: 138px; --gap: 12px; }
+  .wheel-noun { font-size: 18px; }
+  .wheel-verb { font-size: 11px; letter-spacing: 2px; }
   .contact { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .contact-brand { display: none; }
   .contact > * + * { border-left: 0; }
@@ -580,12 +641,24 @@ p { margin: 0 0 1em; }
   .price-table th, .price-table td { padding: 6px 6px; }
   .price-table thead th { font-size: 12px; line-height: 1.3; }
 
-  /* Benefits: two per row */
-  .benefits { gap: 12px; margin-top: 22px; }
-  .benefit { flex-basis: calc((100% - 12px) / 2); padding: 20px 10px 18px; gap: 10px; }
-  .benefit-icon { width: 54px; height: 54px; }
-  .benefit-icon svg { width: 28px; height: 28px; }
-  .benefit-name { font-size: 15px; }
+  /* Benefits: the wheel becomes a list with the ring as a line */
+  .wheel { width: auto; height: auto; margin-top: 24px; }
+  .wheel::before, .wheel::after { display: none; }
+  .wheel-emblem { position: static; transform: none; display: block; width: 132px; margin: 0 auto 28px; }
+  .wheel-items { position: relative; width: max-content; max-width: 100%; margin: 0 auto; display: grid; gap: 18px; }
+  .wheel-items::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    bottom: 28px;
+    width: 1.5px;
+    background: var(--gold-soft);
+  }
+  .wheel-item { position: static; width: auto; height: auto; display: flex; align-items: center; gap: 18px; }
+  .wheel-badge { position: relative; transform: none; flex: none; width: 58px; height: 58px; box-shadow: none; }
+  .wheel-item .wheel-label { position: static; transform: none; width: auto; text-align: left; }
+  .wheel-noun { font-size: 19px; }
 
   .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
   .gallery a:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
