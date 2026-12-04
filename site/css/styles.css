@@ -320,63 +320,60 @@ p { margin: 0 0 1em; }
 .price-table tr.intro th { color: var(--gold); }
 .price-note { text-align: center; margin: 22px 0 0; color: var(--muted); }
 
-/* ---------- Benefits wheel ---------- */
-.wheel {
-  position: relative;
-  height: 470px;
-  max-width: 620px;
-  margin: 10px auto 0;
+/* ---------- Benefits ---------- */
+.benefits {
+  list-style: none;
+  margin: 30px auto 0;
+  padding: 0;
+  max-width: 980px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
 }
-.wheel::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 290px;
-  height: 290px;
-  transform: translate(-50%, -50%);
-  border: 1.5px dashed var(--gold-soft);
-  border-radius: 50%;
-}
-.wheel-center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 170px;
-  height: 170px;
-}
-.wheel-center svg { width: 100%; height: 100%; filter: drop-shadow(0 0 12px rgba(63, 182, 201, 0.35)); }
-.benefit-list { list-style: none; margin: 0; padding: 0; }
-.benefit-list li {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 130px;
+.benefit {
+  flex: 0 0 calc((100% - 3 * 18px) / 4);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 14px;
+  padding: 26px 16px 22px;
   text-align: center;
-  font-size: 15px;
-  line-height: 1.3;
-  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold-soft);
+  border-radius: var(--radius);
 }
-.benefit-list svg { width: 34px; height: 34px; }
-.b1 { --x: -125px; --y: -190px; }
-.b2 { --x: 125px; --y: -190px; }
-.b3 { --x: 225px; --y: -35px; }
-.b4 { --x: 175px; --y: 125px; }
-.b5 { --x: 0px; --y: 195px; }
-.b6 { --x: -175px; --y: 125px; }
-.b7 { --x: -225px; --y: -35px; }
-.i-red { color: var(--red-bright); }
-.i-pink { color: #e0559a; }
-.i-green { color: #3fbf5a; }
-.i-gold { color: var(--gold); }
-.i-purple { color: #b45ce0; }
-.i-white { color: #fff; }
-.i-blue { color: var(--blue); }
+.benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-soft);
+  background: rgba(201, 162, 74, 0.08);
+  color: var(--gold);
+}
+.benefit-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.benefit-icon .fill { fill: currentColor; stroke: none; }
+.benefit-name {
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--text);
+}
 
 /* ---------- Gallery ---------- */
 .gallery {
@@ -496,6 +493,9 @@ p { margin: 0 0 1em; }
   .class-card:nth-child(3) { border-right: 0; }
   .class-card:nth-child(-n+3) { border-bottom: 1px solid var(--gold-soft); }
   .gallery { grid-template-columns: repeat(3, 1fr); }
+  .benefits { gap: 14px; }
+  .benefit { flex-basis: calc((100% - 3 * 14px) / 4); padding: 22px 10px 18px; }
+  .benefit-name { font-size: 16px; }
   .contact { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .contact-brand { display: none; }
   .contact > * + * { border-left: 0; }
@@ -580,13 +580,12 @@ p { margin: 0 0 1em; }
   .price-table th, .price-table td { padding: 6px 6px; }
   .price-table thead th { font-size: 12px; line-height: 1.3; }
 
-  /* Benefits: grid instead of wheel */
-  .wheel { height: auto; }
-  .wheel::before { display: none; }
-  .wheel-center { position: static; transform: none; width: 120px; height: 120px; margin: 0 auto 22px; }
-  .benefit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; }
-  .benefit-list li { position: static; width: auto; transform: none; }
-  .benefit-list li:last-child { grid-column: 1 / -1; }
+  /* Benefits: two per row */
+  .benefits { gap: 12px; margin-top: 22px; }
+  .benefit { flex-basis: calc((100% - 12px) / 2); padding: 20px 10px 18px; gap: 10px; }
+  .benefit-icon { width: 54px; height: 54px; }
+  .benefit-icon svg { width: 28px; height: 28px; }
+  .benefit-name { font-size: 15px; }
 
   .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
   .gallery a:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
